@@ -1,0 +1,21 @@
+{
+  "name": "read-pattern-window",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Streaming floral-band reader that resolves cited pattern versions, nesting boundaries and pending slots with exact whole-band equivalence.",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build-browser.js",
+    "serve": "node scripts/build-browser.js && node server/serve.js",
+    "gen": "node tools/gen-corpus.js corpus",
+    "test": "node scripts/run-all.js",
+    "bench": "taskset -c 0 node --expose-gc bench/stream-bench.js corpus 65536 5",
+    "bench:scale": "node tools/gen-scale.js /tmp/scale-f50k.band 50000 32 && taskset -c 0 node --expose-gc bench/scale-bench.js /tmp/scale-f50k.band 65536"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "jsdom": "^31.0.0"
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读纹窗口</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>读纹窗口</h1>
+  <div class="controls">
+    <label>花带
+      <select id="band-select"></select>
+    </label>
+    <button id="btn-replay" title="整带连续跑完">整带重放</button>
+    <button id="btn-stream" title="按块流式喂入，可随时点开">流式喂入</button>
+    <label>块大小
+      <select id="chunk-select">
+        <option value="1">1 B</option>
+        <option value="7">7 B</option>
+        <option value="64">64 B</option>
+        <option value="1024">1 KiB</option>
+        <option value="65536" selected>64 KiB</option>
+      </select>
+    </label>
+    <span id="feed-status" class="status">就绪</span>
+  </div>
+</header>
+
+<main>
+  <section id="band-pane" class="pane">
+    <div class="pane-head">
+      <h2>花带 <span id="band-name" class="muted"></span></h2>
+      <div id="band-summary" class="summary"></div>
+    </div>
+    <div id="band-view" class="band-view"></div>
+  </section>
+
+  <section id="detail-pane" class="pane">
+    <div class="pane-head">
+      <h2>花心详情</h2>
+      <div id="click-hint" class="muted">点开任意一个花心</div>
+    </div>
+    <div id="detail" class="detail"></div>
+
+    <div class="pane-head sub">
+      <h2>待补清单</h2>
+      <span id="pending-count" class="pill"></span>
+    </div>
+    <div id="pending" class="pending"></div>
+  </section>
+</main>
+
+<footer>
+  <span id="foot-stats"></span>
+</footer>
+
+<script src="/bundle.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
